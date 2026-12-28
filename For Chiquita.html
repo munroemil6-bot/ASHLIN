@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Chiquita</title>
+<meta name="claude:search" content="A small flirty love page with a sweet message, a button that reveals cheekier lines one at a time, and floating hearts. Deep berry and pink love note.">
+<style>
+  :root{color-scheme:light;--bg:#ffd9e2;--ink:#4a0a2a;--hot:#c8104e;--on:#fff}
+  @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#2b0618;--ink:#ffd9e2;--hot:#ff5c8a;--on:#2b0618}}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-family:Georgia,serif;text-align:center;overflow:hidden}
+  main{padding:24px;max-width:26rem}
+  h1{font-size:clamp(3rem,16vw,5rem);font-style:italic;margin:0}
+  p{font-size:1.25rem;line-height:1.5;min-height:4.5em}
+  button{font:inherit;font-size:1.1rem;background:var(--hot);color:var(--on);border:0;border-radius:99px;padding:14px 28px;cursor:pointer}
+  .h{position:fixed;bottom:-2em;color:var(--hot);pointer-events:none;animation:up 3s linear forwards}
+  @keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.h{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Chiquita</h1>
+  <p id="msg" aria-live="polite">I love you. More than I know how to say, so I coded it.</p>
+  <button id="btn">Tap me, mi amor</button>
+</main>
+<script>
+  const lines = [
+    "Your smile is my favourite thing in the world.",
+    "But let’s be honest, it’s not the only thing I stare at.",
+    "I’ve been having thoughts about you. None of them are innocent.",
+    "Come over. I want to kiss you until you forget what you were saying.",
+    "Wear something you don’t plan on keeping on for long. 😏",
+    "Phone down, door locked. Tonight you’re all mine, if you want to be. ❤️"
+  ];
+  let i = 0;
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("btn");
+
+  btn.onclick = () => {
+    msg.textContent = lines[i];
+    i = (i + 1) % lines.length;
+    btn.textContent = i === 0 ? "Start again" : "Keep going…";
+    for (let n = 0; n < 12; n++) {
+      const h = document.createElement("span");
+      h.className = "h";
+      h.textContent = "♥";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 1 + Math.random() * 2 + "rem";
+      h.style.animationDelay = Math.random() + "s";
+      h.onanimationend = () => h.remove();
+      document.body.appendChild(h);
+    }
+  };
+</script>
+</body>
+</html>

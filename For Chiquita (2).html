@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For Chiquita</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #351226;
+      --berry: #9d174d;
+      --rose: #f43f5e;
+      --paper: rgba(255, 251, 252, 0.94);
+      --shadow: rgba(76, 20, 48, 0.24);
+      --accent-soft: #fde2ea;
+      --accent: #9d174d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255,255,255,.85), transparent 28rem),
+        radial-gradient(circle at 85% 90%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 30rem),
+        linear-gradient(145deg, #fce7ef, var(--accent-soft) 58%, #ffc2d1);
+      transition: background .6s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image: url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=30");
+      background-size: cover;
+      mix-blend-mode: soft-light;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 980px);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 38px 0;
+      display: grid;
+      place-items: center;
+    }
+
+    .love-card {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 28px 70px var(--shadow);
+      backdrop-filter: blur(14px);
+      transition: box-shadow .5s ease, transform .5s ease;
+    }
+
+    .copy {
+      min-height: 520px;
+      padding: clamp(32px, 6vw, 70px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-family: Arial, sans-serif;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      transition: color .5s ease;
+    }
+
+    h1 {
+      margin: 0 0 30px;
+      font-size: clamp(3.2rem, 9vw, 6.8rem);
+      line-height: .84;
+      font-style: italic;
+      letter-spacing: -.055em;
+      color: var(--accent);
+      transition: color .5s ease;
+    }
+
+    #message {
+      max-width: 15em;
+      min-height: 3.3em;
+      margin: 0;
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      line-height: 1.35;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    #message.swap {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .story-card {
+      min-height: 82px;
+      padding: 12px;
+      border: 1px solid color-mix(in srgb, var(--accent) 16%, white);
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--accent-soft) 58%, white);
+      transition: background .5s ease, border-color .5s ease, transform .25s ease;
+    }
+
+    .story-card:hover { transform: translateY(-3px); }
+
+    .story-card span {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--accent);
+      font: 800 .64rem Arial, sans-serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .story-card strong {
+      display: block;
+      font: 700 .78rem/1.25 Arial, sans-serif;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 15px 25px;
+      background: var(--accent);
+      color: white;
+      font: 700 1rem Arial, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 32%, transparent);
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    button:hover { background: #83153f; transform: translateY(-2px); }
+    button:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+
+    .visual {
+      position: relative;
+      min-height: 520px;
+      background: #2b1021;
+    }
+
+    #anime-image {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      display: block;
+      object-fit: cover;
+      filter: saturate(.93) contrast(1.08);
+      transition: opacity .25s ease, transform .7s ease;
+    }
+
+    #anime-image.loading { opacity: .35; transform: scale(1.025); }
+
+    .visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(31,8,21,.88));
+      pointer-events: none;
+    }
+
+    .anime-info {
+      position: absolute;
+      z-index: 2;
+      left: 28px;
+      right: 28px;
+      bottom: 26px;
+      color: white;
+      text-align: left;
+    }
+
+    #anime-title {
+      margin: 0 0 5px;
+      font-size: 1.55rem;
+    }
+
+    #anime-caption {
+      margin: 0;
+      opacity: .82;
+      font: 700 .72rem Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .progress {
+      display: flex;
+      gap: 6px;
+      margin-top: 22px;
+    }
+
+    .progress span {
+      width: 22px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(53,18,38,.18);
+      transition: width .25s ease, background .25s ease;
+    }
+
+    .progress span.active {
+      width: 38px;
+      background: var(--accent);
+    }
+
+    .heart {
+      position: fixed;
+      z-index: 3;
+      bottom: -30px;
+      color: var(--rose);
+      pointer-events: none;
+      animation: floatUp 3.2s ease-in forwards;
+    }
+
+    @keyframes floatUp {
+      to { transform: translateY(-105vh) rotate(28deg); opacity: 0; }
+    }
+
+    @media (max-width: 760px) {
+      main { width: min(94vw, 540px); min-height: auto; padding: 14px 0 24px; }
+      .love-card { grid-template-columns: 1fr; }
+      .visual { grid-row: 1; min-height: 255px; }
+      #anime-image { min-height: 255px; max-height: 255px; }
+      .anime-info { left: 20px; right: 20px; bottom: 18px; }
+      #anime-title { font-size: 1.25rem; }
+      .copy { min-height: auto; padding: 28px 22px 24px; }
+      h1 { margin-bottom: 20px; font-size: clamp(3.4rem, 18vw, 4.6rem); }
+      #message { min-height: 5.2em; font-size: 1.18rem; }
+      .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 20px; }
+      .story-card { min-height: 74px; padding: 9px 7px; }
+      .story-card strong { font-size: .69rem; }
+      .actions { margin-top: 22px; }
+      button { width: 100%; padding: 14px 20px; }
+      .progress { justify-content: center; margin-top: 16px; }
+    }
+
+    @media (max-width: 380px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .story-card { min-height: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="love-card">
+      <section class="copy">
+        <p class="eyebrow">A note for Ashlin</p>
+        <h1>Chiquita.</h1>
+        <p id="message" aria-live="polite">Ashlin, you walked into my chat and somehow became the vibe I cannot stop replaying. 😍</p>
+        <div class="story-grid" aria-label="Details for this note">
+          <div class="story-card"><span>Chapter</span><strong id="card-chapter">01 — The Assumption</strong></div>
+          <div class="story-card"><span>Feels like</span><strong id="card-mood">Instant vibe</strong></div>
+          <div class="story-card"><span>Just for us</span><strong id="card-detail">Daddy & Mummy</strong></div>
+        </div>
+        <div class="actions">
+          <button id="next" type="button">Next chapter</button>
+        </div>
+        <div class="progress" id="progress" aria-label="Note progress"></div>
+      </section>
+
+      <section class="visual" aria-label="Anime inspired image">
+        <img id="anime-image" alt="Anime artwork inspired by the current note">
+        <div class="anime-info">
+          <h2 id="anime-title">Your Name</h2>
+          <p id="anime-caption">The mood: instant vibe</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    const notes = [
+      {
+        text: "Ashlin, Chiquita, you’ve got that fine ass and I’m just saying: that peach might need to be mine... 😈🍑 I opened with it, so now I have to commit to the joke. Daddy has claims, sawa? 💋",
+        anime: "Your Name", mood: "Instant vibe", chapter: "01 — The Assumption", detail: "Daddy & Mummy",
+        image: "https://cdn.myanimelist.net/images/anime/5/87048l.jpg",
+        accent: "#9d174d", soft: "#fde2ea"
+      },
+      {
+        text: "It wasn’t your looks that pulled me in, Chiquita. It was you—your energy, the way talking to you feels natural, like we found a shortcut in a Nairobi matatu at rush hour. 😍💕",
+        anime: "Violet Evergarden", mood: "The real draw", chapter: "02 — Your Vibe", detail: "More than looks",
+        image: "https://cdn.myanimelist.net/images/anime/1795/95088l.jpg",
+        accent: "#4169a1", soft: "#dde8f7"
+      },
+      {
+        text: "We’ve talked barely two days and somehow Mummy already knows how to brighten Daddy’s day. Kitu kidogo, then suddenly you’re the person I want to tell everything to. 🫶❤️",
+        anime: "Clannad", mood: "Unplanned & real", chapter: "03 — Mummy & Daddy", detail: "Our little names",
+        image: "https://cdn.myanimelist.net/images/anime/1804/95033l.jpg",
+        accent: "#7c4a78", soft: "#eedfee"
+      },
+      {
+        text: "A little naughty, a little shy, all vibe. You make me want the silly jokes, the late chats, and the kind of closeness where a single “hey” means everything. 😏🫦💦👅",
+        anime: "Horimiya", mood: "Cheeky comfort", chapter: "04 — Trouble", detail: "No innocent thoughts",
+        image: "https://cdn.myanimelist.net/images/anime/1695/111336l.jpg",
+        accent: "#a44732", soft: "#f7ddd3"
+      },
+      {
+        text: "I’m flirting with you properly now: if I ever get close enough, I’m stealing that smile first… probably with a kiss that makes us both forget the next line. 💋👄😘",
+        anime: "Toradora!", mood: "Dangerously sweet", chapter: "05 — Almost Close", detail: "Come a little closer",
+        image: "https://cdn.myanimelist.net/images/anime/13/22128l.jpg",
+        accent: "#b4235a", soft: "#fbd7e5"
+      },
+      {
+        text: "Ashlin, Chiquita, Mummy—what started as a joke and two days of talking became something I don’t want to ignore. So here’s Daddy asking properly: will you be mine? 😍👄❤️",
+        anime: "Kaguya-sama: Love Is War", mood: "The big question", chapter: "06 — Be Mine?", detail: "My answer is you",
+        image: "https://cdn.myanimelist.net/images/anime/1889/108912l.jpg",
+        accent: "#7135a0", soft: "#eadcf6"
+      }
+    ];
+    const message = document.getElementById("message");
+    const image = document.getElementById("anime-image");
+    const title = document.getElementById("anime-title");
+    const caption = document.getElementById("anime-caption");
+    const next = document.getElementById("next");
+    const progress = document.getElementById("progress");
+    const cardChapter = document.getElementById("card-chapter");
+    const cardMood = document.getElementById("card-mood");
+    const cardDetail = document.getElementById("card-detail");
+    let index = 0;
+
+    function animeFallback(title) {
+      const safeTitle = title.replace(/[&<>"']/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd8e5"/><stop offset="1" stop-color="#3b1831"/></linearGradient></defs>
+        <rect width="900" height="1200" fill="url(#g)"/>
+        <circle cx="450" cy="390" r="190" fill="#fff4ef"/>
+        <path d="M260 390 Q450 70 640 390 Q600 250 450 210 Q300 250 260 390" fill="#251321"/>
+        <ellipse cx="390" cy="385" rx="22" ry="14" fill="#351226"/><ellipse cx="510" cy="385" rx="22" ry="14" fill="#351226"/>
+        <path d="M410 490 Q450 525 490 490" fill="none" stroke="#9d174d" stroke-width="15" stroke-linecap="round"/>
+        <path d="M180 1200 Q220 760 450 650 Q680 760 720 1200" fill="#251321"/>
+        <text x="450" y="1080" text-anchor="middle" fill="#fff" font-family="Georgia" font-size="54">${safeTitle}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    notes.forEach((_, i) => {
+      const segment = document.createElement("span");
+      if (i === 0) segment.className = "active";
+      progress.appendChild(segment);
+    });
+
+    function setAnime(animeName, imageUrl) {
+      image.classList.add("loading");
+      image.dataset.fallbackUsed = "false";
+      image.alt = "Anime artwork for " + animeName;
+      image.src = imageUrl;
+    }
+
+    image.addEventListener("error", () => {
+      if (image.dataset.fallbackUsed !== "true") {
+        image.dataset.fallbackUsed = "true";
+        image.src = animeFallback(title.textContent);
+      }
+      image.classList.remove("loading");
+    });
+
+    image.addEventListener("load", () => image.classList.remove("loading"));
+
+    function showNote(nextIndex) {
+      const note = notes[nextIndex];
+      message.classList.add("swap");
+      window.setTimeout(() => {
+        message.textContent = note.text;
+        title.textContent = note.anime;
+        caption.textContent = "The mood: " + note.mood;
+        cardChapter.textContent = note.chapter;
+        cardMood.textContent = note.mood;
+        cardDetail.textContent = note.detail;
+        document.documentElement.style.setProperty("--accent", note.accent);
+        document.documentElement.style.setProperty("--accent-soft", note.soft);
+        [...progress.children].forEach((segment, i) => segment.classList.toggle("active", i === nextIndex));
+        setAnime(note.anime, note.image);
+        message.classList.remove("swap");
+      }, 180);
+    }
+
+    next.addEventListener("click", () => {
+      index = (index + 1) % notes.length;
+      showNote(index);
+      next.textContent = index === notes.length - 1 ? "Read our story again" : "Next chapter";
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        for (let i = 0; i < 10; i++) {
+          const heart = document.createElement("span");
+          heart.className = "heart";
+          heart.textContent = i % 2 ? "♥" : "♡";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = (.8 + Math.random() * 1.5) + "rem";
+          heart.style.animationDelay = (Math.random() * .55) + "s";
+          heart.addEventListener("animationend", () => heart.remove());
+          document.body.appendChild(heart);
+        }
+      }
+    });
+
+    showNote(0);
+  </script>
+</body>
+</html>
